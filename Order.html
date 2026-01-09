@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اطلب من YallaBurger</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: url('https://media-hbe1-1.cdn.whatsapp.net/v/t61.24694-24/592982063_1355937638794243_7160911835052835002_n.jpg?ccb=11-4&oh=01_Q5Aa3gGQPzk7jJDx2ggoSd62sqADs9lYdzMrSfOufJ3feXiztQ&oe=696E048B&_nc_sid=5e03e0&_nc_cat=100') center/cover no-repeat;
+  background-size: 700px;
+  color: white;
+  padding: 20px;
+  margin: 0;
+  background-color: lightgray;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: rgba(0,0,0,0.7);
+  padding: 25px;
+  border-radius: 12px;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+input, textarea, button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+}
+textarea { resize: vertical; }
+button {
+  background: orange;
+  font-size: 18px;
+  cursor: pointer;
+}
+button:hover { opacity: 0.85; }
+#status { margin-top: 10px; text-align: center; }
+.menu-btn {
+  display: inline-block;
+  margin-top: 5px;
+  background: #444;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: center;
+}
+.menu-btn:hover { background: #666; }
+.error {
+  color: #ff4d4d;
+  font-size: 15px;
+  margin-top: 8px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>املا الحقول الاتية🔥</h2>
+
+<input id="name" placeholder="اسمك">
+<input id="phone" placeholder="رقم الهاتف">
+<textarea id="order" placeholder="صف طلبك بالتفاصيل"></textarea>
+<div class="menu-btn" onclick="showMenu()">📷 عرض المنيو</div>
+<textarea id="notes" placeholder="ملاحظات (اختياري)"></textarea>
+<textarea id="address" placeholder="العنوان بالكامل مع علامة مميزة"></textarea>
+
+<button onclick="send()">إرسال الطلب</button>
+<p id="status"></p>
+<p id="error" class="error"></p>
+</div>
+
+<script>
+function showMenu(){
+  alert("📸 هنعرض المنيو هنا قريب 😉");
+}
+
+function send(){
+  document.getElementById("error").innerHTML = "";
+  document.getElementById("status").innerHTML = "";
+
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let order = document.getElementById("order").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let notes = document.getElementById("notes").value.trim();
+
+  // ❗ التحقق من الحقول المطلوبة
+  if (name === "" || phone === "" || order === "" || address === "") {
+    document.getElementById("error").innerHTML = "⚠️ من فضلك املأ جميع البيانات المطلوبة";
+    return;
+  }
+
+  document.getElementById("status").innerHTML = "جاري الإرسال...";
+
+  var formData = new FormData();
+  formData.append("name", name);
+  formData.append("phone", phone);
+  formData.append("order", order);
+  formData.append("notes", notes);
+  formData.append("address", address);
+
+  fetch("https://script.google.com/macros/s/AKfycbxnWOtZCMpN4wxQJI9OiJWJ_BcCQGXZmAtOCvutltFs889rd5KXv8UoSRbaCHcIMnK1/exec", {
+    method: "POST",
+    body: formData
+  })
+  .then(res => {
+    document.getElementById("status").innerHTML = "✓ تم ارسال الطلب بنجاح 👍";
+    document.getElementById("name").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("order").value = "";
+    document.getElementById("notes").value = "";
+    document.getElementById("address").value = "";
+  })
+  .catch(err => {
+    document.getElementById("status").innerHTML = "⚠️ حصل خطأ حاول تاني";
+    console.error("خطأ في الإرسال:", err);
+  });
+}
+</script>
+
+</body>
+</html>
